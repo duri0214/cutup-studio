@@ -41,6 +41,11 @@ apply: always
 - DDD の Value Object、Domain Service、Repository は、それぞれ `valueobject/`、`service/`、`repository/` フォルダに配置する。Rust のモジュール構成や Repository の抽象・実装の具体的な配置は `ddd.md` に従う。
 - その責務が必要な場合だけモジュールやフォルダを作り、単純な関数を形式だけで Service や Repository にしない。
 
+## 共通実装の再利用
+
+- 実装前に `src/lib.rs` から辿れる既存の crate module を確認し、共通サービス、型、関数を積極的に再利用する。
+- 新しい共通機能は既存の module tree に責務に沿って追加し、feature ごとの重複実装を避ける。
+
 ## ドキュメントと手順書
 
 - 対象読者、開始条件、操作、期待結果を明示し、操作の理由はその手順の近くに書く。
