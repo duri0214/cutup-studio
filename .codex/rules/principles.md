@@ -36,6 +36,11 @@ apply: always
 - 網羅性を理由に、Issue と無関係な将来ケースまで追加しない。対象範囲の外側は明示的に扱わない。
 - 似た処理を別の名前で増やさず、同じ責務は一つの場所に集約する。
 
+## 責務ごとの配置
+
+- DDD の Value Object、Domain Service、Repository は、それぞれ `valueobject/`、`service/`、`repository/` フォルダに配置する。Rust のモジュール構成や Repository の抽象・実装の具体的な配置は `ddd.md` に従う。
+- その責務が必要な場合だけモジュールやフォルダを作り、単純な関数を形式だけで Service や Repository にしない。
+
 ## ドキュメントと手順書
 
 - 対象読者、開始条件、操作、期待結果を明示し、操作の理由はその手順の近くに書く。
