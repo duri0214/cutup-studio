@@ -12,7 +12,7 @@ apply: always
 - **Value Object**: 意味を持つ値を型で表し、生成時に不正値を拒否する。原則として不変に扱う。
 - **Domain Service**: 1つの Entity や Value Object に自然に属さず、ドメイン上の複数の概念にまたがる処理を担当する。
 - **Application Service / Use Case**: 入力を受け、ドメイン操作、トランザクション、外部境界の呼び出し順を調整する。ドメインの判断を重複して実装しない。
-- **Repository**: 集約の保存・取得を抽象化する。trait は `src/domain/repository/` に置き、具体実装は `src/infra/` 側に置く。
+- **Repository**: 集約の保存・取得を抽象化する。trait は `src/domain/repository/` に置き、具体実装は `src/infra/repository/` に置く。
 - **Infrastructure**: DB、HTTP、ファイル、キュー、外部SDKなどの具体的な入出力を `src/infra/` で担当する。
 
 ## Rust での表現
@@ -35,12 +35,13 @@ src/
 │   ├── service/      # Entity や Value Object に属さないドメイン処理
 │   └── repository/   # 永続化・外部取得の trait
 └── infra/            # 外部I/Oの具体実装が必要な場合だけ追加
+    └── repository/   # Repository の具体実装
 ```
 
 - `src/domain/valueobject/` には、検証済みの値と値に固有の振る舞いを置く。
 - `src/domain/service/` には、複数のドメイン概念にまたがる判断や計算を置く。
 - `src/domain/repository/` には、ドメインが必要とする保存・取得の境界だけを trait で定義する。
-- DB、HTTP、ファイル、キュー、外部SDKの具体実装は `src/infra/` に置き、domain から直接参照しない。
+- DB、HTTP、ファイル、キュー、外部SDKの具体実装は `src/infra/` に置く。Repository の具体実装は `src/infra/repository/` に置き、domain から直接参照しない。
 - Use Case や Application Service が必要な複雑さがある場合だけ `src/application/` を追加する。
 - Entity / Aggregate を独立して管理する必要が明確な場合だけ、`src/domain/entity/` などの追加領域を作る。
 
